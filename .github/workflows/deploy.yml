@@ -1,0 +1,36 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://lugh.frandika.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the site (Docusaurus)
+        run: npm run build
+      - name: Deploy to Cloudflare (lugh.frandika.com)
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Smoke test
+        run: |
+          for path in / /docs/intro /docs/getting-started/install /docs/getting-started/sign-in /docs/using/jobs; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://lugh.frandika.com$path")
+            echo "$path -> $code"
+            [ "$code" = 200 ] || exit 1
+          done
