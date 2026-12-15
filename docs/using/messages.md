@@ -23,8 +23,8 @@ lugh messages mark-read 2-YWJjZGVm
 
 Add `--dry-run` to `send` to see exactly what would go out, without sending it.
 
-:::note
+:::note Not yet proven
 
-Starting a conversation with someone new (`--to`) doesn't work in version 0.6.1. Send the first message on linkedin.com; after that you can reply from lugh.
+To message someone for the first time, use `lugh messages send --to jane-doe -t "Hi!"` with their public id or profile address. It needs version 0.6.2 or newer and hasn't been tried on a live account, so check on linkedin.com that it arrived.
 
 :::
