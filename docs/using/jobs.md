@@ -47,13 +47,37 @@ This is saved for the account you're using. `-l` still overrides it. Without an 
 ## Read and apply
 
 ```bash
+lugh jobs show 3
+lugh jobs apply 3
 lugh jobs show 4400000001
-lugh jobs apply 4400000001
 ```
 
-Both take the job's number or its LinkedIn address. `show` prints the full description. `apply` prints the link and opens it in your browser; add `--no-open` to only print it. lugh never submits an application for you.
+Both take a number from the last list lugh printed, the job's id, or its LinkedIn address. `show` prints the full description. `apply` prints the link and opens it in your browser; add `--no-open` to only print it. lugh never submits an application for you.
 
 Signed in, you get the company's own application page when there is one. Signed out, you get the LinkedIn posting, which leads there.
+
+## Watch a search
+
+Save a search under a name. Each time you run it, you see only jobs it hasn't shown you before.
+
+```bash
+lugh jobs watch add sre-tokyo sre -l "Tokyo, Japan" --recent
+lugh jobs watch
+```
+
+`watch add` takes the same words and options as `jobs search`. `lugh jobs watch` runs every saved search; `lugh jobs watch run sre-tokyo` runs one. `watch list` shows them and `watch remove` deletes one. Jobs you've marked are left out.
+
+## Keep track of applications
+
+```bash
+lugh jobs mark 2 applied --note "referred by Aiko"
+lugh jobs mark 5 ignored
+lugh jobs tracked
+```
+
+The statuses are `saved`, `applied`, `interviewing`, `offer`, `rejected` and `ignored`. Search results show the status next to jobs you've marked, so you don't apply twice, and `ignored` jobs stay out of watched searches. `lugh jobs tracked --status applied` lists just one kind, and `unmark` forgets a job.
+
+This list lives on your computer, separately for each account. LinkedIn never sees it.
 
 ## Signed in or signed out
 

@@ -1,9 +1,41 @@
 ---
 title: Sign in
-description: Sign lugh in by copying one request from your browser. It never sees your password.
+description: Sign lugh in from your browser. It never sees your password.
 ---
 
 lugh borrows the session your browser already has. You never give it your password, so two-factor login isn't a problem.
+
+## From your browser (macOS)
+
+Sign in to [linkedin.com](https://www.linkedin.com) in Brave, Chrome, Edge, Arc or Chromium. Then:
+
+```bash
+lugh profile add work --browser brave
+```
+
+`work` is a name you choose for this account. lugh reads the LinkedIn cookies from the browser, checks them with LinkedIn, and prints who you're signed in as.
+
+The first time, macOS asks whether lugh may use the browser's "Safe Storage" key. Enter your login password and choose **Always Allow**, so lugh can read it again later without asking. After a Homebrew upgrade macOS asks once more, because the program has changed.
+
+From then on the account looks after itself. When LinkedIn ends the session, lugh reads the browser again and carries on. If that browser profile is now signed in as someone else, lugh refuses to switch and tells you.
+
+### More than one account
+
+Use a separate browser profile for each LinkedIn account, and name it:
+
+```bash
+lugh profile add personal --browser brave --browser-profile "Personal"
+```
+
+`--browser-profile` takes the name from the browser's profile menu. You only need it when more than one browser profile is signed in to LinkedIn.
+
+:::note Not yet proven
+
+Reading the session from a browser hasn't been tried on a live account yet. If it fails, use the steps below.
+
+:::
+
+## Copying a request (any system)
 
 1. Sign in to [linkedin.com](https://www.linkedin.com) in your browser.
 2. Open the developer tools, go to **Network**, and reload the page.
@@ -13,8 +45,6 @@ lugh borrows the session your browser already has. You never give it your passwo
 ```bash
 pbpaste | lugh profile add work --from-curl
 ```
-
-`work` is a name you choose for this account. lugh checks the session with LinkedIn and prints who you're signed in as.
 
 `pbpaste` is macOS only. On Linux, use `xclip -o -selection clipboard` or `wl-paste` in its place.
 
@@ -26,7 +56,9 @@ It contains your LinkedIn session. Don't paste it into a chat, an issue or a web
 
 ## When the session ends
 
-Signing out in the browser also signs lugh out, and LinkedIn ends sessions on its own from time to time. Check with `lugh profile status`, and repeat the steps above with the same name to refresh it.
+Signing out in the browser also signs lugh out, and LinkedIn ends sessions on its own from time to time. Check with `lugh profile status`.
+
+An account added with `--browser` refreshes itself; just make sure you're still signed in to LinkedIn in that browser profile. For an account added by copying a request, repeat those steps with the same name.
 
 ## Why copy the whole request?
 

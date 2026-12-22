@@ -9,7 +9,7 @@ description: Install lugh with Homebrew, from a release download, or from source
 brew install jovanfrandika/tap/lugh
 ```
 
-To update later, run `brew upgrade lugh`.
+To update later, run `brew upgrade lugh`. Homebrew also sets up tab completion for commands, account names and saved searches.
 
 ## Download
 
@@ -21,6 +21,16 @@ You need Rust 1.90 or newer.
 
 ```bash
 cargo install --git https://github.com/jovanfrandika/lugh
+```
+
+## Tab completion
+
+Without Homebrew, add one line to your shell's startup file:
+
+```bash
+echo 'source <(COMPLETE=zsh lugh)' >> ~/.zshrc               # zsh
+echo 'source <(COMPLETE=bash lugh)' >> ~/.bashrc             # bash
+echo 'COMPLETE=fish lugh | source' >> ~/.config/fish/config.fish   # fish
 ```
 
 ## Check it works

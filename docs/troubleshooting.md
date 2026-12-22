@@ -5,7 +5,14 @@ description: Fixes for expired sessions, rate limits and changed LinkedIn reques
 
 ## "Not signed in" or "rejected its li_at token"
 
-The session ended, or LinkedIn didn't accept the cookies. [Sign in again](getting-started/sign-in.md) with `--from-curl` and the same profile name.
+The session ended, or LinkedIn didn't accept the cookies.
+
+- Added with `--browser`: lugh has already tried reading the browser again. Open linkedin.com in that browser profile, sign in if it asks, and run the command again.
+- Added by copying a request: [sign in again](getting-started/sign-in.md) with the same profile name. Or switch to `--browser` on macOS, so it refreshes itself from then on.
+
+## "macOS Keychain did not give lugh the key"
+
+You chose Deny, or closed the dialog, when macOS asked about the browser's "Safe Storage" key. Run the command again and choose **Always Allow**.
 
 ## "LinkedIn is rate-limiting"
 
