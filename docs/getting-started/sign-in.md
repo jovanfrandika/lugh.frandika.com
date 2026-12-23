@@ -29,11 +29,13 @@ lugh profile add personal --browser brave --browser-profile "Personal"
 
 `--browser-profile` takes the name from the browser's profile menu. You only need it when more than one browser profile is signed in to LinkedIn.
 
-:::note Not yet proven
+:::note What's been tried
 
-Reading the session from a browser hasn't been tried on a live account yet. If it fails, use the steps below.
+Signing in this way works on a live account with Brave. The automatic refresh after LinkedIn ends a session hasn't happened for real yet. If either fails, use the steps below.
 
 :::
+
+Run lugh from your own terminal. If macOS blocks it from the browser's files, lugh says so; give your terminal app **Full Disk Access** in System Settings → Privacy & Security, then try again.
 
 ## Copying a request (any system)
 
