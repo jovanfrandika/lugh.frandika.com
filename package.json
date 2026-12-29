@@ -1,5 +1,6 @@
 {
   "name": "lugh.frandika.com",
+  "license": "Apache-2.0",
   "private": true,
   "scripts": {
     "start": "docusaurus start",

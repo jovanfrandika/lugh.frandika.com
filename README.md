@@ -16,3 +16,7 @@ Pushes to `main` deploy through `.github/workflows/deploy.yml`, which needs a
 The style follows jovan.frandika.com (tokens in `src/css/custom.css`). The halftone is
 "The Open Door" by William Henry Fox Talbot, 1844 (The Met, CC0), made with
 `scripts/halftone.py`.
+
+## License
+
+[Apache License 2.0](LICENSE)
